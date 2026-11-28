@@ -131,16 +131,38 @@
 
     /* Compact vertical logo badge for the slim top header */
     .header-logo-box {
-      width: 44px;
-      height: 58px;
+      width: 34px;
+      height: 42px;
       background-color: #ffffff;
       border: 1px solid #cbd5e1;
-      border-radius: 0.65rem;
+      border-radius: 0.5rem;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .header-logo-box {
+        width: 44px;
+        height: 58px;
+        border-radius: 0.65rem;
+      }
+    }
+
+    /* Slim single-row mobile mode bar with clean horizontal scroll fallback */
+    .mobile-mode-strip {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .mobile-mode-strip::-webkit-scrollbar {
+      display: none;
     }
 
     /* Splash screen overlay covering initial load */
@@ -404,10 +426,10 @@
   <div id="app" class="app-shell flex flex-col flex-1 min-h-screen w-full max-w-full">
     <!-- Top Branding & Toolbar Header (Compact) -->
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 w-full">
-      <div class="lab-container px-3 sm:px-5 py-2 space-y-1.5">
-        <!-- Compact Single-Row Brand & Mode Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5 min-w-0">
+      <div class="lab-container px-2.5 sm:px-5 py-1.5 sm:py-2 space-y-1 sm:space-y-1.5">
+        <!-- Single Compact Horizontal Row on Mobile -->
+        <div class="flex items-center justify-between gap-1.5 sm:gap-2">
+          <div class="flex items-center gap-2 min-w-0">
             <div class="header-logo-box p-0.5 shadow-2xs" aria-label="Imagine English Vertical Logo">
               <img
                 id="headerLogoImg"
@@ -479,7 +501,7 @@
             </div>
 
             <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
+              <div class="hidden sm:flex items-center gap-1.5">
                 <span class="text-[10px] font-black uppercase tracking-wider text-blue-700">
                   SPEAKING LAB
                 </span>
@@ -488,18 +510,19 @@
                   Imagine Skill Coaching &amp; Consulting
                 </span>
               </div>
-              <h1 class="text-sm sm:text-base font-black tracking-tight text-slate-900 leading-tight truncate">
-                Imagine English Speaking Challenge
+              <h1 class="text-xs sm:text-base font-black tracking-tight text-slate-900 leading-tight truncate">
+                <span class="sm:hidden">Speaking Lab</span>
+                <span class="hidden sm:inline">Imagine English Speaking Challenge</span>
               </h1>
             </div>
           </div>
 
-          <!-- Compact Utility Buttons -->
-          <div class="flex flex-wrap items-center gap-1">
+          <!-- Compact Utility Triggers -->
+          <div class="flex items-center gap-1 shrink-0">
             <button
               id="toggleSpeakerPanelBtn"
               type="button"
-              class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-800 border border-slate-200 hover:bg-slate-200 transition cursor-pointer"
+              class="hidden sm:inline-flex px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-800 border border-slate-200 hover:bg-slate-200 transition cursor-pointer"
               aria-expanded="false"
               aria-controls="speakerSetupPanel"
             >
@@ -509,54 +532,62 @@
             <button
               id="openStandingsBtn"
               type="button"
-              class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition cursor-pointer"
+              class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition cursor-pointer shrink-0"
+              aria-label="Standings"
             >
-              🏆 Standings
+              <span class="sm:hidden">🏆</span>
+              <span class="hidden sm:inline">🏆 Standings</span>
             </button>
 
             <button
               id="toggleHostDrawerBtn"
               type="button"
-              class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition cursor-pointer"
+              class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition cursor-pointer shrink-0"
               aria-expanded="false"
               aria-controls="hostSyncDrawer"
+              aria-label="Host Sync"
             >
-              ⚙️ Host Sync
+              <span class="sm:hidden">⚙️</span>
+              <span class="hidden sm:inline">⚙️ Host Sync</span>
             </button>
 
             <button
               id="toggleCuesBtn"
               type="button"
-              class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer"
+              class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer shrink-0"
+              aria-label="Toggle Cues"
             >
-              🔊 Cues: On
+              <span id="cuesBtnIcon">🔊</span><span id="cuesBtnFullText" class="hidden sm:inline"> Cues: On</span>
             </button>
           </div>
         </div>
 
-        <!-- Slim Mode Switcher Row -->
-        <div class="flex items-center justify-between gap-2">
-          <nav aria-label="Curriculum Modes" class="flex flex-wrap items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200 gap-0.5 w-full sm:w-auto">
+        <!-- Slim Single-Row Mode Switcher Strip -->
+        <div class="flex items-center justify-between gap-1.5">
+          <nav aria-label="Curriculum Modes" class="mobile-mode-strip bg-slate-100 p-0.5 rounded-lg sm:rounded-xl border border-slate-200 w-full sm:w-auto">
             <button
               id="tabModeLesson"
               type="button"
-              class="px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer"
+              class="px-2 sm:px-2.5 py-1 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-bold transition cursor-pointer shrink-0"
             >
-              Time to Speak 2
+              <span class="sm:hidden">Speak 2</span>
+              <span class="hidden sm:inline">Time to Speak 2</span>
             </button>
             <button
               id="tabModeRandom"
               type="button"
-              class="px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer"
+              class="px-2 sm:px-2.5 py-1 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-bold transition cursor-pointer shrink-0"
             >
-              Random Teen Topics
+              <span class="sm:hidden">Teen Topics</span>
+              <span class="hidden sm:inline">Random Teen Topics</span>
             </button>
             <button
               id="tabModeLightning"
               type="button"
-              class="px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer"
+              class="px-2 sm:px-2.5 py-1 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-bold transition cursor-pointer shrink-0"
             >
-              ⚡ Lightning Round
+              <span class="sm:hidden">⚡ Lightning</span>
+              <span class="hidden sm:inline">⚡ Lightning Round</span>
             </button>
           </nav>
         </div>
@@ -1792,7 +1823,10 @@
           var streakEl = document.getElementById('streakDisplay');
           if (scoredEl) scoredEl.textContent = String(scoredCount);
           if (streakEl) streakEl.textContent = String(state.streak);
-          document.getElementById('toggleCuesBtn').textContent = state.cuesEnabled ? '🔊 Cues: On' : '🔇 Cues: Off';
+          var cuesIcon = document.getElementById('cuesBtnIcon');
+          var cuesFull = document.getElementById('cuesBtnFullText');
+          if (cuesIcon) cuesIcon.textContent = state.cuesEnabled ? '🔊' : '🔇';
+          if (cuesFull) cuesFull.textContent = state.cuesEnabled ? ' Cues: On' : ' Cues: Off';
 
           updateLiveIdentityHeader();
         } catch (_e) {}
