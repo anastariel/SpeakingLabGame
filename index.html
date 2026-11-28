@@ -129,6 +129,20 @@
       flex-shrink: 0;
     }
 
+    /* Compact vertical logo badge for the slim top header */
+    .header-logo-box {
+      width: 44px;
+      height: 58px;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
     /* Splash screen overlay covering initial load */
     #splashScreen {
       position: fixed;
@@ -388,125 +402,104 @@
 
   <!-- Main Application Shell -->
   <div id="app" class="app-shell flex flex-col flex-1 min-h-screen w-full max-w-full">
-    <!-- Top Branding & Toolbar Header -->
+    <!-- Top Branding & Toolbar Header (Compact) -->
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 w-full">
-      <div class="lab-container px-3.5 sm:px-6 py-3.5 space-y-3">
-        <!-- Brand Identity Row -->
-        <div class="flex items-start gap-3.5">
-          <div class="vertical-logo-box p-1 shadow-xs" aria-label="Imagine English Vertical Logo">
-            <img
-              id="headerLogoImg"
-              alt="Imagine English Logo"
-              class="hidden max-h-full max-w-full w-auto h-auto object-contain"
-            />
-            <svg
-              id="headerLogoSvg"
-              viewBox="0 0 90 118"
-              class="w-full h-full"
-              role="img"
-              aria-label="Imagine English Vertical Emblem"
-            >
-              <!-- Accent rays -->
-              <path d="M55 9 L58 18" stroke="#2563EB" stroke-width="3.2" stroke-linecap="round" />
-              <path d="M63 11 L62 20" stroke="#F97316" stroke-width="3.2" stroke-linecap="round" />
-              <path d="M69 17 L64 23" stroke="#FACC15" stroke-width="3.2" stroke-linecap="round" />
-              <!-- Blue speech bubble (#2563EB) -->
-              <path
-                d="M14 29 C14 18 24 12 37 12 C50 12 60 18 60 29 C60 39 51 45 40 46 L32 53 L32 45 C21 44 14 38 14 29 Z"
-                fill="#2563EB"
-              />
-              <circle cx="27" cy="29" r="3" fill="#ffffff" />
-              <circle cx="37" cy="29" r="3" fill="#ffffff" />
-              <circle cx="47" cy="29" r="3" fill="#ffffff" />
-              <!-- Overlapping orange speech bubble (#F97316) with white music note -->
-              <path
-                d="M36 44 C36 34 45 27 56 27 C67 27 75 34 75 44 C75 53 67 60 57 61 L63 68 L51 61 C41 60 36 53 36 44 Z"
-                fill="#F97316"
-                stroke="#ffffff"
-                stroke-width="1.8"
-              />
-              <path
-                d="M53 50 V38 L62 36 V48"
-                fill="none"
-                stroke="#ffffff"
-                stroke-width="2.4"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-              <circle cx="51" cy="50.8" r="2.5" fill="#ffffff" />
-              <circle cx="60" cy="48.8" r="2.5" fill="#ffffff" />
-              <!-- Stacked wordmark -->
-              <text
-                x="45"
-                y="86"
-                text-anchor="middle"
-                fill="#0B1F3A"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="16.5"
-                font-weight="900"
-                letter-spacing="-0.4"
-              >
-                Imagine
-              </text>
-              <text
-                x="45"
-                y="107"
-                text-anchor="middle"
-                fill="#2563EB"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="16.5"
-                font-weight="900"
-                letter-spacing="-0.4"
-              >
-                English
-              </text>
-            </svg>
-          </div>
-
-          <div class="flex-1 space-y-1">
-            <div class="text-xs font-black uppercase tracking-widest text-blue-700">
-              SPEAKING LAB
-            </div>
-            <h1 class="text-lg sm:text-2xl font-black tracking-tight text-slate-900 leading-snug">
-              Imagine English Speaking Challenge
-            </h1>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              Imagine Skill Coaching &amp; Consulting • <strong class="text-slate-800 font-semibold">Anastâncio Ariel Macuácua</strong>
-            </p>
-          </div>
-        </div>
-
-        <!-- Clean Primary Mode & Tools Bar -->
+      <div class="lab-container px-3 sm:px-5 py-2 space-y-1.5">
+        <!-- Compact Single-Row Brand & Mode Bar -->
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <nav aria-label="Curriculum Modes" class="flex flex-wrap items-center bg-slate-100 p-1 rounded-xl border border-slate-200 gap-1">
-            <button
-              id="tabModeLesson"
-              type="button"
-              class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer"
-            >
-              Time to Speak 2
-            </button>
-            <button
-              id="tabModeRandom"
-              type="button"
-              class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer"
-            >
-              Random Teen Topics
-            </button>
-            <button
-              id="tabModeLightning"
-              type="button"
-              class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer"
-            >
-              ⚡ Lightning Round
-            </button>
-          </nav>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="header-logo-box p-0.5 shadow-2xs" aria-label="Imagine English Vertical Logo">
+              <img
+                id="headerLogoImg"
+                alt="Imagine English Logo"
+                class="hidden max-h-full max-w-full w-auto h-auto object-contain"
+              />
+              <svg
+                id="headerLogoSvg"
+                viewBox="0 0 90 118"
+                class="w-full h-full"
+                role="img"
+                aria-label="Imagine English Vertical Emblem"
+              >
+                <!-- Accent rays -->
+                <path d="M55 9 L58 18" stroke="#2563EB" stroke-width="3.2" stroke-linecap="round" />
+                <path d="M63 11 L62 20" stroke="#F97316" stroke-width="3.2" stroke-linecap="round" />
+                <path d="M69 17 L64 23" stroke="#FACC15" stroke-width="3.2" stroke-linecap="round" />
+                <!-- Blue speech bubble (#2563EB) -->
+                <path
+                  d="M14 29 C14 18 24 12 37 12 C50 12 60 18 60 29 C60 39 51 45 40 46 L32 53 L32 45 C21 44 14 38 14 29 Z"
+                  fill="#2563EB"
+                />
+                <circle cx="27" cy="29" r="3" fill="#ffffff" />
+                <circle cx="37" cy="29" r="3" fill="#ffffff" />
+                <circle cx="47" cy="29" r="3" fill="#ffffff" />
+                <!-- Overlapping orange speech bubble (#F97316) with white music note -->
+                <path
+                  d="M36 44 C36 34 45 27 56 27 C67 27 75 34 75 44 C75 53 67 60 57 61 L63 68 L51 61 C41 60 36 53 36 44 Z"
+                  fill="#F97316"
+                  stroke="#ffffff"
+                  stroke-width="1.8"
+                />
+                <path
+                  d="M53 50 V38 L62 36 V48"
+                  fill="none"
+                  stroke="#ffffff"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle cx="51" cy="50.8" r="2.5" fill="#ffffff" />
+                <circle cx="60" cy="48.8" r="2.5" fill="#ffffff" />
+                <!-- Stacked wordmark -->
+                <text
+                  x="45"
+                  y="86"
+                  text-anchor="middle"
+                  fill="#0B1F3A"
+                  font-family="Inter, system-ui, sans-serif"
+                  font-size="16.5"
+                  font-weight="900"
+                  letter-spacing="-0.4"
+                >
+                  Imagine
+                </text>
+                <text
+                  x="45"
+                  y="107"
+                  text-anchor="middle"
+                  fill="#2563EB"
+                  font-family="Inter, system-ui, sans-serif"
+                  font-size="16.5"
+                  font-weight="900"
+                  letter-spacing="-0.4"
+                >
+                  English
+                </text>
+              </svg>
+            </div>
 
-          <div class="flex flex-wrap items-center gap-1.5">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-black uppercase tracking-wider text-blue-700">
+                  SPEAKING LAB
+                </span>
+                <span class="hidden md:inline text-[11px] text-slate-400">•</span>
+                <span class="hidden md:inline text-[11px] text-slate-500 truncate">
+                  Imagine Skill Coaching &amp; Consulting
+                </span>
+              </div>
+              <h1 class="text-sm sm:text-base font-black tracking-tight text-slate-900 leading-tight truncate">
+                Imagine English Speaking Challenge
+              </h1>
+            </div>
+          </div>
+
+          <!-- Compact Utility Buttons -->
+          <div class="flex flex-wrap items-center gap-1">
             <button
               id="toggleSpeakerPanelBtn"
               type="button"
-              class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-800 border border-slate-200 hover:bg-slate-200 transition cursor-pointer"
+              class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-800 border border-slate-200 hover:bg-slate-200 transition cursor-pointer"
               aria-expanded="false"
               aria-controls="speakerSetupPanel"
             >
@@ -516,7 +509,7 @@
             <button
               id="openStandingsBtn"
               type="button"
-              class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition cursor-pointer"
+              class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition cursor-pointer"
             >
               🏆 Standings
             </button>
@@ -524,7 +517,7 @@
             <button
               id="toggleHostDrawerBtn"
               type="button"
-              class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition cursor-pointer"
+              class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition cursor-pointer"
               aria-expanded="false"
               aria-controls="hostSyncDrawer"
             >
@@ -534,11 +527,38 @@
             <button
               id="toggleCuesBtn"
               type="button"
-              class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer"
+              class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer"
             >
               🔊 Cues: On
             </button>
           </div>
+        </div>
+
+        <!-- Slim Mode Switcher Row -->
+        <div class="flex items-center justify-between gap-2">
+          <nav aria-label="Curriculum Modes" class="flex flex-wrap items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200 gap-0.5 w-full sm:w-auto">
+            <button
+              id="tabModeLesson"
+              type="button"
+              class="px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer"
+            >
+              Time to Speak 2
+            </button>
+            <button
+              id="tabModeRandom"
+              type="button"
+              class="px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer"
+            >
+              Random Teen Topics
+            </button>
+            <button
+              id="tabModeLightning"
+              type="button"
+              class="px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer"
+            >
+              ⚡ Lightning Round
+            </button>
+          </nav>
         </div>
       </div>
     </header>
@@ -1788,9 +1808,9 @@
           var tabRandom = document.getElementById('tabModeRandom');
           var tabLightning = document.getElementById('tabModeLightning');
 
-          tabLesson.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ' + (isLesson ? 'tab-active' : 'tab-inactive');
-          tabRandom.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ' + (isRandom ? 'tab-active' : 'tab-inactive');
-          tabLightning.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ' + (isLightning ? 'tab-active' : 'tab-inactive');
+          tabLesson.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer ' + (isLesson ? 'tab-active' : 'tab-inactive');
+          tabRandom.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer ' + (isRandom ? 'tab-active' : 'tab-inactive');
+          tabLightning.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer ' + (isLightning ? 'tab-active' : 'tab-inactive');
 
           document.getElementById('lessonSelectorWrap').classList.toggle('hidden', !isLesson);
           document.getElementById('randomTopicBadgeWrap').classList.toggle('hidden', !isRandom);
