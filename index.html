@@ -115,10 +115,10 @@
       color: #0f172a;
     }
 
-    /* 90px x 118px vertical portrait badge for Imagine English logo */
-    .vertical-logo-box {
-      width: 90px;
-      height: 118px;
+    /* Sleek horizontal rectangular badge for Imagine English logo on splash screen */
+    .horizontal-logo-splash {
+      width: 180px;
+      height: 64px;
       background-color: #ffffff;
       border: 1px solid #cbd5e1;
       border-radius: 1rem;
@@ -129,13 +129,13 @@
       flex-shrink: 0;
     }
 
-    /* Compact vertical logo badge for the slim top header */
+    /* Sleek horizontal rectangular logo badge for the slim top header */
     .header-logo-box {
-      width: 34px;
-      height: 42px;
+      width: 84px;
+      height: 32px;
       background-color: #ffffff;
       border: 1px solid #cbd5e1;
-      border-radius: 0.5rem;
+      border-radius: 0.55rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -145,8 +145,8 @@
 
     @media (min-width: 640px) {
       .header-logo-box {
-        width: 44px;
-        height: 58px;
+        width: 112px;
+        height: 42px;
         border-radius: 0.65rem;
       }
     }
@@ -220,7 +220,7 @@
       class="w-full max-w-md rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 p-5 sm:p-7 text-center text-white space-y-5 shadow-2xl"
     >
       <div class="flex justify-center">
-        <div class="vertical-logo-box p-1.5 shadow-lg" aria-label="Imagine English Splash Logo">
+        <div class="horizontal-logo-splash px-2.5 py-1.5 shadow-lg" aria-label="Imagine English Splash Logo">
           <img
             id="splashLogoImg"
             alt="Imagine English Logo"
@@ -228,60 +228,60 @@
           />
           <svg
             id="splashLogoSvg"
-            viewBox="0 0 90 118"
+            viewBox="0 0 210 64"
             class="w-full h-full"
             role="img"
-            aria-label="Imagine English Vertical Emblem"
+            aria-label="Imagine English Horizontal Emblem"
           >
             <!-- Accent rays -->
-            <path d="M55 9 L58 18" stroke="#2563EB" stroke-width="3.2" stroke-linecap="round" />
-            <path d="M63 11 L62 20" stroke="#F97316" stroke-width="3.2" stroke-linecap="round" />
-            <path d="M69 17 L64 23" stroke="#FACC15" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M40 8 L42 15" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M47 9 L46 16" stroke="#F97316" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M52 14 L48 19" stroke="#FACC15" stroke-width="2.6" stroke-linecap="round" />
             <!-- Blue speech bubble (#2563EB) -->
             <path
-              d="M14 29 C14 18 24 12 37 12 C50 12 60 18 60 29 C60 39 51 45 40 46 L32 53 L32 45 C21 44 14 38 14 29 Z"
+              d="M8 25 C8 16 16 11 26 11 C36 11 44 16 44 25 C44 33 37 38 28 39 L22 45 L22 38 C14 37 8 32 8 25 Z"
               fill="#2563EB"
             />
-            <circle cx="27" cy="29" r="3" fill="#ffffff" />
-            <circle cx="37" cy="29" r="3" fill="#ffffff" />
-            <circle cx="47" cy="29" r="3" fill="#ffffff" />
+            <circle cx="18" cy="25" r="2.4" fill="#ffffff" />
+            <circle cx="26" cy="25" r="2.4" fill="#ffffff" />
+            <circle cx="34" cy="25" r="2.4" fill="#ffffff" />
             <!-- Overlapping orange speech bubble (#F97316) with music note -->
             <path
-              d="M36 44 C36 34 45 27 56 27 C67 27 75 34 75 44 C75 53 67 60 57 61 L63 68 L51 61 C41 60 36 53 36 44 Z"
+              d="M27 37 C27 29 34 23 43 23 C52 23 59 29 59 37 C59 45 52 50 44 51 L49 57 L39 51 C31 50 27 45 27 37 Z"
               fill="#F97316"
               stroke="#ffffff"
-              stroke-width="1.8"
+              stroke-width="1.5"
             />
             <path
-              d="M53 50 V38 L62 36 V48"
+              d="M40 42 V32 L48 30 V40"
               fill="none"
               stroke="#ffffff"
-              stroke-width="2.4"
+              stroke-width="2"
               stroke-linecap="round"
               stroke-linejoin="round"
             />
-            <circle cx="51" cy="50.8" r="2.5" fill="#ffffff" />
-            <circle cx="60" cy="48.8" r="2.5" fill="#ffffff" />
-            <!-- Stacked wordmark -->
+            <circle cx="38.5" cy="42.5" r="2" fill="#ffffff" />
+            <circle cx="46.5" cy="40.5" r="2" fill="#ffffff" />
+            <!-- Horizontal wordmark -->
             <text
-              x="45"
-              y="86"
-              text-anchor="middle"
+              x="68"
+              y="30"
+              text-anchor="start"
               fill="#0B1F3A"
               font-family="Inter, system-ui, sans-serif"
-              font-size="16.5"
+              font-size="20"
               font-weight="900"
               letter-spacing="-0.4"
             >
               Imagine
             </text>
             <text
-              x="45"
-              y="107"
-              text-anchor="middle"
+              x="68"
+              y="50"
+              text-anchor="start"
               fill="#2563EB"
               font-family="Inter, system-ui, sans-serif"
-              font-size="16.5"
+              font-size="20"
               font-weight="900"
               letter-spacing="-0.4"
             >
@@ -428,9 +428,9 @@
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 w-full">
       <div class="lab-container px-2.5 sm:px-5 py-1.5 sm:py-2 space-y-1 sm:space-y-1.5">
         <!-- Single Compact Horizontal Row on Mobile -->
-        <div class="flex items-center justify-between gap-1.5 sm:gap-2">
-          <div class="flex items-center gap-2 min-w-0">
-            <div class="header-logo-box p-0.5 shadow-2xs" aria-label="Imagine English Vertical Logo">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+            <div class="header-logo-box px-1.5 py-0.5 shadow-2xs" aria-label="Imagine English Horizontal Logo">
               <img
                 id="headerLogoImg"
                 alt="Imagine English Logo"
@@ -438,60 +438,60 @@
               />
               <svg
                 id="headerLogoSvg"
-                viewBox="0 0 90 118"
+                viewBox="0 0 210 64"
                 class="w-full h-full"
                 role="img"
-                aria-label="Imagine English Vertical Emblem"
+                aria-label="Imagine English Horizontal Emblem"
               >
                 <!-- Accent rays -->
-                <path d="M55 9 L58 18" stroke="#2563EB" stroke-width="3.2" stroke-linecap="round" />
-                <path d="M63 11 L62 20" stroke="#F97316" stroke-width="3.2" stroke-linecap="round" />
-                <path d="M69 17 L64 23" stroke="#FACC15" stroke-width="3.2" stroke-linecap="round" />
+                <path d="M40 8 L42 15" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" />
+                <path d="M47 9 L46 16" stroke="#F97316" stroke-width="2.6" stroke-linecap="round" />
+                <path d="M52 14 L48 19" stroke="#FACC15" stroke-width="2.6" stroke-linecap="round" />
                 <!-- Blue speech bubble (#2563EB) -->
                 <path
-                  d="M14 29 C14 18 24 12 37 12 C50 12 60 18 60 29 C60 39 51 45 40 46 L32 53 L32 45 C21 44 14 38 14 29 Z"
+                  d="M8 25 C8 16 16 11 26 11 C36 11 44 16 44 25 C44 33 37 38 28 39 L22 45 L22 38 C14 37 8 32 8 25 Z"
                   fill="#2563EB"
                 />
-                <circle cx="27" cy="29" r="3" fill="#ffffff" />
-                <circle cx="37" cy="29" r="3" fill="#ffffff" />
-                <circle cx="47" cy="29" r="3" fill="#ffffff" />
+                <circle cx="18" cy="25" r="2.4" fill="#ffffff" />
+                <circle cx="26" cy="25" r="2.4" fill="#ffffff" />
+                <circle cx="34" cy="25" r="2.4" fill="#ffffff" />
                 <!-- Overlapping orange speech bubble (#F97316) with white music note -->
                 <path
-                  d="M36 44 C36 34 45 27 56 27 C67 27 75 34 75 44 C75 53 67 60 57 61 L63 68 L51 61 C41 60 36 53 36 44 Z"
+                  d="M27 37 C27 29 34 23 43 23 C52 23 59 29 59 37 C59 45 52 50 44 51 L49 57 L39 51 C31 50 27 45 27 37 Z"
                   fill="#F97316"
                   stroke="#ffffff"
-                  stroke-width="1.8"
+                  stroke-width="1.5"
                 />
                 <path
-                  d="M53 50 V38 L62 36 V48"
+                  d="M40 42 V32 L48 30 V40"
                   fill="none"
                   stroke="#ffffff"
-                  stroke-width="2.4"
+                  stroke-width="2"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 />
-                <circle cx="51" cy="50.8" r="2.5" fill="#ffffff" />
-                <circle cx="60" cy="48.8" r="2.5" fill="#ffffff" />
-                <!-- Stacked wordmark -->
+                <circle cx="38.5" cy="42.5" r="2" fill="#ffffff" />
+                <circle cx="46.5" cy="40.5" r="2" fill="#ffffff" />
+                <!-- Horizontal wordmark -->
                 <text
-                  x="45"
-                  y="86"
-                  text-anchor="middle"
+                  x="68"
+                  y="30"
+                  text-anchor="start"
                   fill="#0B1F3A"
                   font-family="Inter, system-ui, sans-serif"
-                  font-size="16.5"
+                  font-size="20"
                   font-weight="900"
                   letter-spacing="-0.4"
                 >
                   Imagine
                 </text>
                 <text
-                  x="45"
-                  y="107"
-                  text-anchor="middle"
+                  x="68"
+                  y="50"
+                  text-anchor="start"
                   fill="#2563EB"
                   font-family="Inter, system-ui, sans-serif"
-                  font-size="16.5"
+                  font-size="20"
                   font-weight="900"
                   letter-spacing="-0.4"
                 >
@@ -500,19 +500,18 @@
               </svg>
             </div>
 
-            <div class="min-w-0">
-              <div class="hidden sm:flex items-center gap-1.5">
-                <span class="text-[10px] font-black uppercase tracking-wider text-blue-700">
-                  SPEAKING LAB
+            <div class="min-w-0 leading-none">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] sm:text-xs font-black uppercase tracking-wider text-blue-700 truncate">
+                  Imagine English
                 </span>
                 <span class="hidden md:inline text-[11px] text-slate-400">•</span>
                 <span class="hidden md:inline text-[11px] text-slate-500 truncate">
-                  Imagine Skill Coaching &amp; Consulting
+                  Speaking Challenge
                 </span>
               </div>
-              <h1 class="text-xs sm:text-base font-black tracking-tight text-slate-900 leading-tight truncate">
-                <span class="sm:hidden">Speaking Lab</span>
-                <span class="hidden sm:inline">Imagine English Speaking Challenge</span>
+              <h1 class="text-base sm:text-xl font-black tracking-tight text-slate-900 leading-tight truncate mt-0.5">
+                Speaking Lab
               </h1>
             </div>
           </div>
@@ -842,10 +841,10 @@
           <!-- Local Logo Picker & Reset -->
           <div class="pt-3 border-t border-slate-200/80 space-y-2">
             <label for="localLogoFileInput" class="block text-xs font-extrabold text-slate-800">
-              Load local logo (90×118 vertical badge)
+              Load local logo (horizontal rectangular badge)
             </label>
             <p id="logoStatusLabel" class="text-xs text-slate-600 leading-relaxed">
-              Using vertical Imagine English emblem fallback (checks ./logo.jpg or local saved file)
+              Using horizontal Imagine English emblem fallback (checks ./logo.jpg or local saved file)
             </p>
             <div class="flex flex-wrap items-center gap-2">
               <input
@@ -925,13 +924,6 @@
                 class="px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 transition cursor-pointer"
               >
                 🎲 Random
-              </button>
-              <button
-                id="nextPromptBtn"
-                type="button"
-                class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-200 transition cursor-pointer"
-              >
-                Next →
               </button>
               <button
                 id="toggleModeOptionsBtn"
@@ -1031,20 +1023,12 @@
                 ></div>
               </div>
             </div>
-
-            <!-- Microphone / Browser Guard Notice -->
-            <div
-              id="micGuardBox"
-              role="alert"
-              class="hidden rounded-2xl bg-amber-50 border border-amber-300 p-3.5 text-xs sm:text-sm text-amber-950 font-medium space-y-1"
-            ></div>
-
-            <!-- Primary Record, Stop & Next Controls -->
-            <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Primary Record, Stop & Score, and Next Controls -->
+            <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
               <button
                 id="startRecordBtn"
                 type="button"
-                class="btn-gold-ie px-5 py-3 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 cursor-pointer"
+                class="btn-gold-ie px-4 sm:px-5 py-3 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 cursor-pointer"
               >
                 <span>🎙️</span>
                 <span>Record (30s)</span>
@@ -1054,13 +1038,21 @@
                 id="stopRecordBtn"
                 type="button"
                 disabled
-                class="px-5 py-3 rounded-xl text-xs sm:text-sm font-extrabold bg-rose-600 text-white hover:bg-rose-700 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-2 cursor-pointer"
+                class="px-4 sm:px-5 py-3 rounded-xl text-xs sm:text-sm font-extrabold bg-rose-600 text-white hover:bg-rose-700 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-2 cursor-pointer"
               >
                 <span>⏹️</span>
                 <span>Stop &amp; Score</span>
               </button>
 
-              <span id="attemptsLeftHint" class="text-xs font-semibold text-slate-500">
+              <button
+                id="nextPromptBtn"
+                type="button"
+                class="btn-primary-ie px-4 sm:px-5 py-3 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 cursor-pointer"
+              >
+                Next →
+              </button>
+
+              <span id="attemptsLeftHint" class="text-xs font-semibold text-slate-500 ml-auto sm:ml-1">
                 3 attempts remaining
               </span>
             </div>
@@ -1541,7 +1533,7 @@
         }
       }
 
-      // Vertical 90x118 logo loader (custom localStorage image -> ./logo.jpg -> vertical SVG emblem)
+      // Horizontal logo loader (custom localStorage image -> ./logo.jpg -> horizontal SVG emblem)
       function applyVerticalLogo() {
         try {
           var headerImg = document.getElementById('headerLogoImg');
@@ -1576,16 +1568,16 @@
             return;
           }
 
-          setFallback('Using vertical Imagine English emblem fallback (checks ./logo.jpg or local saved file)');
+          setFallback('Using horizontal Imagine English emblem fallback (checks ./logo.jpg or local saved file)');
           var probe = new Image();
           probe.onload = function () {
             if (probe.naturalWidth > 0 && !state.customLogoDataUrl) {
-              setImageSrc('./logo.jpg', 'Loaded ./logo.jpg into 90×118 vertical logo badge');
+              setImageSrc('./logo.jpg', 'Loaded ./logo.jpg into horizontal logo badge');
             }
           };
           probe.onerror = function () {
             if (!state.customLogoDataUrl) {
-              setFallback('Using vertical Imagine English emblem fallback (./logo.jpg not present)');
+              setFallback('Using horizontal Imagine English emblem fallback (./logo.jpg not present)');
             }
           };
           probe.src = './logo.jpg';
