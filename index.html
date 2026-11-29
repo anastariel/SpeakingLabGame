@@ -233,13 +233,13 @@
 
       <div class="space-y-1.5">
         <div class="inline-block text-[11px] font-black uppercase tracking-widest text-amber-300 bg-white/10 border border-white/20 px-3 py-1 rounded-full">
-          IMAGINE ENGLISH
+          IMAGINE ENGLISH • LEVEL 1
         </div>
         <h1 id="splashTitle" class="text-2xl sm:text-3xl font-black tracking-tight text-white">
           Speaking Lab
         </h1>
         <p class="text-xs sm:text-sm text-blue-100 leading-relaxed">
-          Speak 2, Teen Topics &amp; Lightning Round • Up to 3 attempts per prompt (best score kept)
+          36 Prompts • 1st Person (I / My) &amp; 3rd Person (He / She / They) • Up to 3 attempts per prompt (best score kept)
         </p>
       </div>
 
@@ -378,14 +378,14 @@
             type="button"
             class="flex-1 py-1.5 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer mode-tab-active"
           >
-            Speak 2
+            📚 Modules 1–5
           </button>
           <button
             id="modeTeenTopicsBtn"
             type="button"
             class="flex-1 py-1.5 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer mode-tab-idle"
           >
-            Teen Topics
+            💬 Teen &amp; 3rd Person
           </button>
           <button
             id="modeLightningBtn"
@@ -495,7 +495,7 @@
           </div>
         </section>
 
-        <!-- 5. Lesson / Topic Selector Bar -->
+        <!-- 5. Lesson / Topic Selector Bar + Perspective Filter -->
         <section class="card-surface rounded-2xl p-2 sm:p-3 space-y-2">
           <div class="flex items-center justify-between gap-1.5 sm:gap-2">
             <div class="flex-1 min-w-0">
@@ -510,6 +510,7 @@
               id="randomPromptBtn"
               type="button"
               class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 transition cursor-pointer shrink-0"
+              title="Random Prompt"
             >
               🎲<span class="hidden sm:inline"> Random</span>
             </button>
@@ -519,16 +520,48 @@
               type="button"
               aria-expanded="false"
               class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 transition cursor-pointer shrink-0"
+              title="Toggle Cues & Starter Frame"
             >
-              💡<span class="hidden sm:inline"> Cues &amp; Options</span>
+              💡<span class="hidden sm:inline"> Cues &amp; Frame</span>
             </button>
           </div>
 
-          <!-- Collapsible Cues & Options Drawer -->
+          <!-- Compact Perspective Filter Pills: All | 1st Person (I / My) | 3rd Person (He / She / They) -->
+          <div class="flex items-center justify-between gap-1.5 flex-wrap">
+            <div class="inline-flex items-center gap-1 bg-slate-100 p-0.5 rounded-xl border border-slate-200" role="group" aria-label="Grammar Perspective Filter">
+              <button
+                id="perspAllBtn"
+                type="button"
+                class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-slate-900 text-white transition cursor-pointer"
+              >
+                All (36)
+              </button>
+              <button
+                id="persp1stBtn"
+                type="button"
+                class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-slate-200 transition cursor-pointer"
+              >
+                👤 1st Person (I/My)
+              </button>
+              <button
+                id="persp3rdBtn"
+                type="button"
+                class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-slate-200 transition cursor-pointer"
+              >
+                👥 3rd Person (He/She/They)
+              </button>
+            </div>
+
+            <span id="bankCountBadge" class="text-[11px] font-bold text-slate-500 tabular-nums">
+              1 / 16 in view
+            </span>
+          </div>
+
+          <!-- Collapsible Cues & Model Starter Drawer -->
           <div id="cuesOptionsDrawer" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-2.5 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
-                Target Speaking Cues
+                Target Cues &amp; Starter Frame
               </span>
               <button
                 id="readPromptBtn"
@@ -537,6 +570,9 @@
               >
                 🔈 Read Aloud
               </button>
+            </div>
+            <div id="starterFrameBox" class="rounded-lg bg-blue-50/80 border border-blue-200 px-2.5 py-1.5 text-xs font-semibold text-blue-950">
+              Starter: "Hi! My name is... I'm from... I like..."
             </div>
             <div id="cueChipsContainer" class="flex flex-wrap gap-1.5"></div>
             <div id="lightningBlitzNote" class="hidden text-[11px] font-semibold text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
@@ -547,9 +583,14 @@
           <!-- 6. Core Speaking Stage: Prompt Card, Timer, Voice Bar, 3-Button Transport & Replay -->
           <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 text-white p-3 sm:p-4 space-y-1.5">
             <div class="flex items-center justify-between gap-2">
-              <span id="promptCategoryTag" class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-amber-300 truncate">
-                Speak 2 • Lesson 1
-              </span>
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span id="promptCategoryTag" class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-amber-300 truncate">
+                  Module 1 • Lesson 1
+                </span>
+                <span id="perspectiveBadge" class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wide bg-blue-500/30 text-blue-100 border border-blue-300/30 shrink-0">
+                  1st Person
+                </span>
+              </div>
               <span id="promptGoalText" class="text-[11px] text-blue-200 font-semibold truncate">
                 Greet &amp; introduce yourself
               </span>
@@ -795,7 +836,7 @@
           © 2026 Imagine Skill Coaching &amp; Consulting • Anastâncio Ariel Macuácua
         </div>
         <div class="text-[11px] text-slate-500">
-          Speaking Lab • Best Score Kept (Max 3 Attempts/Prompt)
+          Speaking Lab • 1st &amp; 3rd Person • Best Score Kept (Max 3 Attempts)
         </div>
       </div>
     </footer>
@@ -806,144 +847,379 @@
     (function () {
       'use strict';
 
-      var STORAGE_KEY = 'imagine_speaking_lab_clean_v1';
+      var STORAGE_KEY = 'imagine_speaking_lab_v2_expanded';
       var MAX_ATTEMPTS = 3;
       var MAX_PROMPT_SCORE = 25;
 
-      var SPEAK_2_LESSONS = [
+      // Mode 1: Modules 1–5 Curriculum Prompts (16 prompts: 1st & 3rd person balanced)
+      var MODULE_PROMPTS = [
         {
-          id: 'S2-L1',
-          label: 'Lesson 1 — Nice to Meet You!',
-          tag: 'Speak 2 • Lesson 1',
+          id: 'M1-L1',
+          perspective: '1st',
+          label: 'M1.1 • Nice to Meet You! (I / My)',
+          tag: 'Module 1 • Lesson 1',
           goal: 'Greet & introduce yourself',
           prompt: 'Introduce yourself—say your name, where you are from, and one thing you enjoy doing.',
+          starter: "Hi! My name is... I'm from... In my free time, I like...",
           cues: ['hello', 'my name is', 'from', 'like', 'nice to meet you']
         },
         {
-          id: 'S2-L2',
-          label: 'Lesson 2 — Tell Me About You',
-          tag: 'Speak 2 • Lesson 2',
-          goal: 'Share age, hometown & favourite thing',
-          prompt: 'Tell us your age, where you live, and your favourite school subject or hobby with a reason.',
-          cues: ['years old', 'live in', 'favourite', 'because', 'really']
+          id: 'M1-L2',
+          perspective: '3rd',
+          label: 'M1.2 • Meet My Classmate (He / She)',
+          tag: 'Module 1 • Lesson 2',
+          goal: 'Introduce someone else in 3rd person',
+          prompt: 'Introduce a classmate or friend—say his or her name, age, and where he or she lives.',
+          starter: 'This is my classmate... He/She is ... years old and lives in...',
+          cues: ['this is', 'his name', 'her name', 'years old', 'lives in']
         },
         {
-          id: 'S2-L3',
-          label: 'Lesson 3 — My Family & Friends',
-          tag: 'Speak 2 • Lesson 3',
-          goal: 'Describe family or friends',
-          prompt: 'Talk about a family member or close friend—who they are and what they are like.',
-          cues: ['friend', 'brother', 'sister', 'funny', 'kind', 'helpful']
+          id: 'M1-L3',
+          perspective: '3rd',
+          label: 'M1.3 • My Family & Friends (He / She)',
+          tag: 'Module 1 • Lesson 3',
+          goal: 'Describe a family member or friend',
+          prompt: 'Talk about one person in your family—who he or she is, what he or she is like, and what he or she loves.',
+          starter: 'My brother/sister/mother is... He/She is very kind and loves...',
+          cues: ['brother', 'sister', 'mother', 'father', 'he is', 'she is', 'loves']
         },
         {
-          id: 'S2-L4',
-          label: 'Lesson 4 — What Do You Like?',
-          tag: 'Speak 2 • Lesson 4',
-          goal: 'Express likes, dislikes & preferences',
-          prompt: 'Say what you like, something you do not like, and what you prefer doing in your free time.',
-          cues: ['like', 'love', "don't like", 'prefer', 'music', 'games']
+          id: 'M1-L4',
+          perspective: '3rd',
+          label: 'M1.4 • What Does Your Friend Like? (He / She)',
+          tag: 'Module 1 • Lesson 4',
+          goal: 'Use likes / doesn’t like in 3rd person',
+          prompt: 'Say two things your best friend likes and one thing he or she doesn’t like.',
+          starter: 'My best friend likes... and... However, he/she doesn’t like...',
+          cues: ['likes', "doesn't like", 'music', 'football', 'games', 'because']
         },
         {
-          id: 'S2-L5',
-          label: 'Lesson 5 — My Day',
-          tag: 'Speak 2 • Lesson 5',
+          id: 'M1-L5',
+          perspective: '1st',
+          label: 'M1.5 • My School Day (I / My)',
+          tag: 'Module 1 • Lesson 5',
           goal: 'Sequence your daily routine',
-          prompt: 'Describe your routine from morning to evening using time or sequence words.',
-          cues: ['morning', 'wake up', 'school', 'then', 'after', 'evening']
+          prompt: 'Describe your normal school day from morning to evening using time or sequence words.',
+          starter: 'In the morning, I get up at... Then I go to school and study...',
+          cues: ['get up', 'breakfast', 'school', 'study', 'go home', 'then']
         },
         {
-          id: 'S2-L6',
-          label: 'Lesson 6 — Useful Expressions',
-          tag: 'Speak 2 • Lesson 6',
-          goal: 'Keep a conversation flowing',
-          prompt: 'Greet a classmate, ask a question back, and respond naturally to keep the chat going.',
-          cues: ['how are you', 'what about you', 'me too', 'really', 'sounds good']
+          id: 'M1-L5B',
+          perspective: '3rd',
+          label: 'M1.5B • Someone Else’s Routine (He / She)',
+          tag: 'Module 1 • Routine Contrast',
+          goal: 'Describe a 3rd-person daily routine (-s/-es)',
+          prompt: 'Describe a sibling’s, parent’s, or friend’s typical day using he/she verbs (gets up, goes, studies, works).',
+          starter: 'Every day, my sister/brother gets up at... Then he/she goes to...',
+          cues: ['gets up', 'goes', 'studies', 'works', 'every day', 'evening']
+        },
+        {
+          id: 'M1-L6',
+          perspective: '1st',
+          label: 'M1.6 • Keep the Chat Going (Useful Expressions)',
+          tag: 'Module 1 • Lesson 6',
+          goal: 'Respond & ask a follow-up question',
+          prompt: 'React to a new friend who loves music and football, then ask a follow-up question back.',
+          starter: "Really? Me too! That's nice. Tell me about... What about you?",
+          cues: ['really', 'me too', "that's nice", 'tell me about', 'what about you']
+        },
+        {
+          id: 'M2-L1',
+          perspective: '1st',
+          label: 'M2.1 • At School & Subjects (I / We)',
+          tag: 'Module 2 • Lesson 1',
+          goal: 'Talk about school places and classes',
+          prompt: 'Say what grade you are in, what classes you have today, and your favourite place at school.',
+          starter: "I'm in Grade... Today I have... My favourite place at school is the...",
+          cues: ['grade', 'classroom', 'subject', 'teacher', 'library', 'today']
+        },
+        {
+          id: 'M2-L2',
+          perspective: '3rd',
+          label: 'M2.2 • Introducing Two Friends (This is / They)',
+          tag: 'Module 2 • Lesson 2',
+          goal: 'Introduce two people & shared interests',
+          prompt: 'Introduce two friends or classmates to each other and mention one hobby they both like.',
+          starter: 'Hi! This is... and this is... They both like... and...',
+          cues: ['this is', 'have you met', 'they like', 'classmate', 'friend', 'both']
+        },
+        {
+          id: 'M2-L3',
+          perspective: '1st',
+          label: 'M2.3 • Let’s Make Weekend Plans (Let’s / We)',
+          tag: 'Module 2 • Lesson 3',
+          goal: 'Suggest an activity, day & time',
+          prompt: 'Invite a friend to do something together on Saturday—say the activity, place, and time.',
+          starter: 'Are you free on Saturday? Let’s... at... Sounds good!',
+          cues: ["let's", 'saturday', 'afternoon', 'meet', 'play', 'sounds good']
+        },
+        {
+          id: 'M2-L4',
+          perspective: '3rd',
+          label: 'M2.4 • Helping a Classmate (He / She Needs Help)',
+          tag: 'Module 2 • Lesson 4',
+          goal: 'Explain someone’s problem & offer help',
+          prompt: 'Explain a school problem a classmate has (e.g., homework or a lost book) and how you can help him or her.',
+          starter: 'My classmate has a problem with... He/She needs help, so I can...',
+          cues: ['problem', 'homework', 'needs help', 'explain', 'show', 'no problem']
+        },
+        {
+          id: 'M3-L1',
+          perspective: '1st',
+          label: 'M3.1 • At a Café or Restaurant (I’d Like)',
+          tag: 'Module 3 • Lessons 1–2',
+          goal: 'Order politely & ask the price',
+          prompt: 'Order a drink and a meal politely at a café or restaurant and ask how much it costs.',
+          starter: "Excuse me. Can I see the menu? I'd like... and... How much is it?",
+          cues: ['excuse me', "i'd like", 'can i have', 'how much', 'please', 'thank you']
+        },
+        {
+          id: 'M3-L3',
+          perspective: '3rd',
+          label: 'M3.3 • Shopping for a Friend (He / She Wants)',
+          tag: 'Module 3 • Lesson 3',
+          goal: 'Ask for size, colour & price for someone else',
+          prompt: 'You are buying a shirt or shoes for your brother, sister, or friend. Ask the shop assistant about size, colour, and price.',
+          starter: "Excuse me. I'm looking for a shirt for my friend. He/She wears medium...",
+          cues: ['looking for', 'size', 'colour', 'medium', 'how much', 'for my']
+        },
+        {
+          id: 'M4-L2',
+          perspective: '3rd',
+          label: 'M4.2 • Giving Directions to a Visitor (He / She)',
+          tag: 'Module 4 • Lessons 1–2',
+          goal: 'Guide a visitor from bus stop to school',
+          prompt: 'A visitor is at the bus stop and wants to reach your school or the library. Give clear 3-step directions.',
+          starter: "Go straight from the bus stop, turn left at the corner, and it's next to...",
+          cues: ['go straight', 'turn left', 'turn right', 'next to', 'opposite', 'bus stop']
+        },
+        {
+          id: 'M4-L5',
+          perspective: '3rd',
+          label: 'M4.5 • Someone’s Trip or Journey (He / She Is Travelling)',
+          tag: 'Module 4 • Lessons 3–5',
+          goal: 'Describe someone else’s travel plan',
+          prompt: 'Talk about a family member or friend who is travelling to another city—where he or she is going and how.',
+          starter: 'My cousin/uncle is travelling to... He/She is going by bus/plane...',
+          cues: ['travelling to', 'by bus', 'by plane', 'ticket', 'luggage', 'arrives']
+        },
+        {
+          id: 'M5-L1',
+          perspective: '3rd',
+          label: 'M5.1 • Leaving a Phone Message (He / She Called)',
+          tag: 'Module 5 • Lessons 1–5',
+          goal: 'Report a call, appointment or problem',
+          prompt: 'Tell your teacher or parent that a friend called—say who called, why he or she called, and what he or she needs.',
+          starter: 'Hello! Ana called earlier. She is calling about... Can you call her back?',
+          cues: ['called', 'calling about', 'appointment', 'problem', 'available', 'call back']
         }
       ];
 
+      // Mode 2: Teen Topics & 3rd-Person Spotlights (12 prompts: 1st & 3rd person)
       var TEEN_TOPICS = [
         {
           id: 'TT-1',
-          label: 'Topic 1 — Daily Practice vs. Weekend Study',
+          perspective: '1st',
+          label: 'Topic 1 • Daily Practice vs. Weekend Study (I)',
           tag: 'Teen Topics • Opinions',
           goal: 'Give an opinion with a reason',
-          prompt: 'Is speaking English a little every day better than studying longer on weekends? Why?',
+          prompt: 'Is speaking English a little every day better than studying longer on weekends? Give your opinion and why.',
+          starter: 'In my opinion, practising every day is better because...',
           cues: ['because', 'better', 'every day', 'however', 'in my opinion']
         },
         {
           id: 'TT-2',
-          label: 'Topic 2 — Voice Notes vs. Texting',
-          tag: 'Teen Topics • Everyday Life',
-          goal: 'Compare two communication habits',
-          prompt: 'Do you prefer sending voice notes or texting with friends? Explain when each works best.',
-          cues: ['prefer', 'voice', 'text', 'because', 'sometimes']
+          perspective: '3rd',
+          label: 'Topic 2 • Spotlight: My Role Model or Teacher (He / She)',
+          tag: 'Teen Topics • 3rd Person Spotlight',
+          goal: 'Describe a person you admire in 3rd person',
+          prompt: 'Talk about a teacher, coach, or role model you admire—what he or she does and why students respect him or her.',
+          starter: 'One person I admire is... He/She teaches/helps... Everyone respects him/her because...',
+          cues: ['admire', 'he', 'she', 'helps', 'teaches', 'because', 'inspiring']
         },
         {
           id: 'TT-3',
-          label: 'Topic 3 — Memorable Recent Moment',
-          tag: 'Teen Topics • Storytelling',
-          goal: 'Narrate a short experience',
-          prompt: 'Share one fun or surprising thing that happened recently and explain why it stood out.',
-          cues: ['recently', 'first', 'then', 'because', 'fun']
+          perspective: '1st',
+          label: 'Topic 3 • Voice Notes vs. Texting (I / My Friends)',
+          tag: 'Teen Topics • Everyday Tech',
+          goal: 'Compare two communication habits',
+          prompt: 'Do you prefer sending voice notes or texting with friends? Explain when each works best for you.',
+          starter: 'I prefer sending voice notes when... However, texting is better when...',
+          cues: ['prefer', 'voice notes', 'texting', 'because', 'sometimes']
         },
         {
           id: 'TT-4',
-          label: 'Topic 4 — Homework Before or After Rest?',
-          tag: 'Teen Topics • Debate',
-          goal: 'State & support a clear choice',
-          prompt: 'Should teens do homework right after school or rest first? What is your choice and why?',
-          cues: ['homework', 'rest', 'after school', 'because', 'instead']
+          perspective: '3rd',
+          label: 'Topic 4 • Favourite Artist or Athlete (He / She / They)',
+          tag: 'Teen Topics • 3rd Person Culture',
+          goal: 'Present a musician, footballer, or creator',
+          prompt: 'Describe your favourite singer, band, or footballer—where he/she/they are from and why people love their work.',
+          starter: 'My favourite artist/player is... He/She comes from... People love him/her because...',
+          cues: ['favourite', 'comes from', 'plays', 'sings', 'people love', 'because']
         },
         {
           id: 'TT-5',
-          label: 'Topic 5 — Recommend a Song, Game or Show',
-          tag: 'Teen Topics • Recommendations',
-          goal: 'Recommend something to a peer',
-          prompt: 'What song, game, or series would you recommend to a teen right now, and why?',
-          cues: ['recommend', 'song', 'game', 'show', 'because', 'great']
+          perspective: '3rd',
+          label: 'Topic 5 • How My Best Friend Spends Weekends (He / She)',
+          tag: 'Teen Topics • 3rd Person Habits',
+          goal: 'Compare your weekend with a friend’s weekend',
+          prompt: 'Talk about what your best friend usually does on Saturdays and Sundays, and how it differs from your weekend.',
+          starter: 'On weekends, my friend usually... He/She also likes... Meanwhile, I...',
+          cues: ['usually', 'on weekends', 'plays', 'watches', 'visits', 'while i']
+        },
+        {
+          id: 'TT-6',
+          perspective: '1st',
+          label: 'Topic 6 • Homework Before or After Rest? (I)',
+          tag: 'Teen Topics • School Debate',
+          goal: 'State & support a clear choice',
+          prompt: 'Should teens do homework right after school or rest first? What works best for you and why?',
+          starter: 'I think teens should... first because after school I feel...',
+          cues: ['homework', 'rest', 'after school', 'because', 'instead']
+        },
+        {
+          id: 'TT-7',
+          perspective: '3rd',
+          label: 'Topic 7 • What Makes a Great Friend? (A Good Friend...)',
+          tag: 'Teen Topics • 3rd Person Values',
+          goal: 'Use 3rd-person singular verbs for qualities',
+          prompt: 'Describe what a true friend always does and never does when someone needs support.',
+          starter: 'A true friend always listens and helps when... He or she never...',
+          cues: ['a good friend', 'listens', 'helps', 'supports', 'always', 'never']
+        },
+        {
+          id: 'TT-8',
+          perspective: '1st',
+          label: 'Topic 8 • Recommend a Song, Game or Show (I / It)',
+          tag: 'Teen Topics • Music Spotlight',
+          goal: 'Recommend something for the English Club',
+          prompt: 'Recommend one English song, game, or series to the class—say what it is about and why you like it.',
+          starter: "I recommend the song/show... It's about... I like it because...",
+          cues: ['recommend', 'song', 'game', 'show', 'because', 'upbeat']
+        },
+        {
+          id: 'TT-9',
+          perspective: '3rd',
+          label: 'Topic 9 • A Busy Parent or Sibling at Home (He / She)',
+          tag: 'Teen Topics • 3rd Person Family',
+          goal: 'Appreciate someone’s daily responsibilities',
+          prompt: 'Talk about someone in your home who works very hard—what he or she does each day and how you help.',
+          starter: 'At home, my mother/father/sister works very hard. Every day she/he...',
+          cues: ['works', 'cooks', 'cleans', 'helps', 'every day', 'family']
+        },
+        {
+          id: 'TT-10',
+          perspective: '3rd',
+          label: 'Topic 10 • Buddy Report: What My Partner Said (He / She)',
+          tag: 'Teen Topics • 3rd Person Reporting',
+          goal: 'Report your partner’s answers to the group',
+          prompt: 'Report 3 facts about your Buddy partner (or a classmate): his/her name, favourite hobby, and weekend plan.',
+          starter: 'My partner is... He/She really enjoys... This weekend, he/she wants to...',
+          cues: ['my partner', 'enjoys', 'likes', 'wants to', 'weekend', 'lives']
+        },
+        {
+          id: 'TT-11',
+          perspective: '1st',
+          label: 'Topic 11 • Memorable Recent Moment (I / We)',
+          tag: 'Teen Topics • Storytelling',
+          goal: 'Narrate a short experience',
+          prompt: 'Share one fun or surprising thing that happened recently at school or with friends.',
+          starter: 'Recently, something fun happened when I... First... Then...',
+          cues: ['recently', 'first', 'then', 'because', 'fun']
+        },
+        {
+          id: 'TT-12',
+          perspective: '3rd',
+          label: 'Topic 12 • Teenagers in Maputo Today (They)',
+          tag: 'Teen Topics • 3rd Person Plural (They)',
+          goal: 'Talk about what teens in your city do',
+          prompt: 'Describe what teenagers in your neighbourhood or city like doing after school and on weekends.',
+          starter: 'Teenagers in my city love... After school, they often... On weekends, they...',
+          cues: ['teenagers', 'they love', 'they play', 'music', 'friends', 'weekends']
         }
       ];
 
+      // Mode 3: Lightning Round 12s Blitz (8 prompts: 1st & 3rd person fast drills)
       var LIGHTNING_PROMPTS = [
         {
           id: 'LR-1',
-          label: 'Blitz 1 — One-Word Mood + Intro',
+          perspective: '1st',
+          label: 'Blitz 1 • Fast Self-Intro + Mood (I)',
           tag: '⚡ Lightning • 12s Blitz',
           goal: 'Fast intro & mood',
           prompt: 'Say your name, your mood in one word, and one thing you love!',
+          starter: "Hi, I'm... Today I feel... and I love...",
           cues: ['my name', 'love', 'today', 'good', 'excited']
         },
         {
           id: 'LR-2',
-          label: 'Blitz 2 — Quick Food Choice',
-          tag: '⚡ Lightning • 12s Blitz',
-          goal: 'Fast preference + reason',
-          prompt: 'Pizza or burgers—pick one fast and give a quick reason!',
-          cues: ['pizza', 'burgers', 'because', 'prefer', 'tasty']
+          perspective: '3rd',
+          label: 'Blitz 2 • 3rd-Person Friend Flash (He / She)',
+          tag: '⚡ Lightning • 12s 3rd Person',
+          goal: 'Fast 3rd-person intro',
+          prompt: 'Name a friend, say where he or she lives, and one thing he or she loves!',
+          starter: 'My friend is... He/She lives in... and loves...',
+          cues: ['friend', 'lives in', 'loves', 'he', 'she']
         },
         {
           id: 'LR-3',
-          label: 'Blitz 3 — Morning Flash',
+          perspective: '1st',
+          label: 'Blitz 3 • Quick Food Choice (I)',
           tag: '⚡ Lightning • 12s Blitz',
-          goal: 'Two morning actions',
-          prompt: 'Name two things you do every morning before heading out!',
-          cues: ['morning', 'wake up', 'breakfast', 'school', 'then']
+          goal: 'Fast preference + reason',
+          prompt: 'Chicken & rice or burgers—pick one fast and give a quick reason!',
+          starter: 'I prefer... because it is...',
+          cues: ['prefer', 'because', 'tasty', 'chicken', 'burgers']
         },
         {
           id: 'LR-4',
-          label: 'Blitz 4 — Buddy Shoutout',
-          tag: '⚡ Lightning • 12s Blitz',
-          goal: 'Quick positive shoutout',
-          prompt: 'Give a fast shoutout to a friend and say why they are awesome!',
-          cues: ['friend', 'awesome', 'funny', 'kind', 'because']
+          perspective: '3rd',
+          label: 'Blitz 4 • 3rd-Person Routine Verb Check (-s)',
+          tag: '⚡ Lightning • 12s 3rd Person',
+          goal: '3 rapid actions with he/she + -s',
+          prompt: 'Say 3 things your brother, sister, or friend does every morning (gets up, eats, goes)!',
+          starter: 'Every morning, she/he gets up, eats breakfast, and goes to...',
+          cues: ['gets up', 'eats', 'goes', 'studies', 'morning']
         },
         {
           id: 'LR-5',
-          label: 'Blitz 5 — Weekend Spark',
+          perspective: '1st',
+          label: 'Blitz 5 • Café Quick Order (I’d like)',
+          tag: '⚡ Lightning • 12s Blitz',
+          goal: 'Polite fast order',
+          prompt: 'Order one drink and one snack politely in under 12 seconds!',
+          starter: "Excuse me, I'd like a... and a..., please!",
+          cues: ["i'd like", 'please', 'water', 'juice', 'sandwich']
+        },
+        {
+          id: 'LR-6',
+          perspective: '3rd',
+          label: 'Blitz 6 • Buddy Shoutout (He / She Is)',
+          tag: '⚡ Lightning • 12s 3rd Person',
+          goal: 'Quick positive shoutout',
+          prompt: 'Give a fast shoutout to your partner or friend and say two awesome things about him/her!',
+          starter: 'My partner is... He/She is super... and...',
+          cues: ['partner', 'awesome', 'funny', 'kind', 'smart']
+        },
+        {
+          id: 'LR-7',
+          perspective: '1st',
+          label: 'Blitz 7 • Weekend Spark (I / We)',
           tag: '⚡ Lightning • 12s Blitz',
           goal: 'Instant weekend plan',
-          prompt: 'What is a quick fun thing to do this weekend?',
+          prompt: 'What is one fun thing you want to do this weekend?',
+          starter: 'This weekend, I want to... with...',
           cues: ['weekend', 'play', 'watch', 'friends', 'fun']
+        },
+        {
+          id: 'LR-8',
+          perspective: '3rd',
+          label: 'Blitz 8 • What Do They Do? (They)',
+          tag: '⚡ Lightning • 12s 3rd Person',
+          goal: 'Fast 3rd-person plural actions',
+          prompt: 'Name two things your friends or family members do on Sundays!',
+          starter: 'On Sundays, my family/friends... and...',
+          cues: ['on sundays', 'they', 'family', 'friends', 'relax']
         }
       ];
 
@@ -974,13 +1250,14 @@
       function defaultState() {
         return {
           mode: 'speak2', // 'speak2' | 'topics' | 'lightning'
+          perspectiveFilter: 'all', // 'all' | '1st' | '3rd'
           playStyle: 'solo', // 'solo' | 'buddy'
           playerA: 'Player 1',
           playerB: 'Player 2',
           activeBuddyTurn: 'A', // 'A' | 'B'
-          speak2Index: 0,
-          topicsIndex: 0,
-          lightningIndex: 0,
+          speak2Id: 'M1-L1',
+          topicsId: 'TT-1',
+          lightningId: 'LR-1',
           lightningPoints: 0,
           webhookUrl: '',
           customLogoUrl: '',
@@ -1001,13 +1278,14 @@
           if (!parsed || typeof parsed !== 'object') return base;
           var out = Object.assign({}, base, parsed);
           if (['speak2', 'topics', 'lightning'].indexOf(out.mode) === -1) out.mode = 'speak2';
+          if (['all', '1st', '3rd'].indexOf(out.perspectiveFilter) === -1) out.perspectiveFilter = 'all';
           if (['solo', 'buddy'].indexOf(out.playStyle) === -1) out.playStyle = 'solo';
           if (typeof out.playerA !== 'string') out.playerA = 'Player 1';
           if (typeof out.playerB !== 'string') out.playerB = 'Player 2';
           if (['A', 'B'].indexOf(out.activeBuddyTurn) === -1) out.activeBuddyTurn = 'A';
-          out.speak2Index = Math.abs(Number(out.speak2Index) || 0) % SPEAK_2_LESSONS.length;
-          out.topicsIndex = Math.abs(Number(out.topicsIndex) || 0) % TEEN_TOPICS.length;
-          out.lightningIndex = Math.abs(Number(out.lightningIndex) || 0) % LIGHTNING_PROMPTS.length;
+          if (typeof out.speak2Id !== 'string') out.speak2Id = 'M1-L1';
+          if (typeof out.topicsId !== 'string') out.topicsId = 'TT-1';
+          if (typeof out.lightningId !== 'string') out.lightningId = 'LR-1';
           out.lightningPoints = Math.max(0, Number(out.lightningPoints) || 0);
           if (!out.promptAttempts || typeof out.promptAttempts !== 'object') out.promptAttempts = {};
           if (!out.standings || typeof out.standings !== 'object') out.standings = {};
@@ -1029,14 +1307,44 @@
         return state.mode === 'lightning' ? 12 : 30;
       }
 
+      function getRawListForMode(modeName) {
+        if (modeName === 'topics') return TEEN_TOPICS;
+        if (modeName === 'lightning') return LIGHTNING_PROMPTS;
+        return MODULE_PROMPTS;
+      }
+
+      function getFilteredPrompts() {
+        var raw = getRawListForMode(state.mode);
+        if (state.perspectiveFilter === 'all') return raw;
+        var filtered = raw.filter(function (item) {
+          return item.perspective === state.perspectiveFilter;
+        });
+        return filtered.length > 0 ? filtered : raw;
+      }
+
+      function getSelectedIdForCurrentMode() {
+        if (state.mode === 'topics') return state.topicsId;
+        if (state.mode === 'lightning') return state.lightningId;
+        return state.speak2Id;
+      }
+
+      function setSelectedIdForCurrentMode(id) {
+        if (state.mode === 'topics') state.topicsId = id;
+        else if (state.mode === 'lightning') state.lightningId = id;
+        else state.speak2Id = id;
+      }
+
       function getCurrentPrompt() {
-        if (state.mode === 'topics') {
-          return TEEN_TOPICS[state.topicsIndex] || TEEN_TOPICS[0];
+        var list = getFilteredPrompts();
+        var targetId = getSelectedIdForCurrentMode();
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].id === targetId) return list[i];
         }
-        if (state.mode === 'lightning') {
-          return LIGHTNING_PROMPTS[state.lightningIndex] || LIGHTNING_PROMPTS[0];
+        var fallback = list[0];
+        if (fallback) {
+          setSelectedIdForCurrentMode(fallback.id);
         }
-        return SPEAK_2_LESSONS[state.speak2Index] || SPEAK_2_LESSONS[0];
+        return fallback;
       }
 
       function getCleanNameA() {
@@ -1554,17 +1862,13 @@
       function populateSelectorOptions() {
         var sel = byId('lessonSelect');
         if (!sel) return;
-        var list = state.mode === 'topics'
-          ? TEEN_TOPICS
-          : (state.mode === 'lightning' ? LIGHTNING_PROMPTS : SPEAK_2_LESSONS);
-
-        var activeIdx = state.mode === 'topics'
-          ? state.topicsIndex
-          : (state.mode === 'lightning' ? state.lightningIndex : state.speak2Index);
+        var list = getFilteredPrompts();
+        var current = getCurrentPrompt();
 
         sel.innerHTML = list
-          .map(function (item, idx) {
-            return '<option value="' + idx + '"' + (idx === activeIdx ? ' selected' : '') + '>' + escapeText(item.label) + '</option>';
+          .map(function (item) {
+            var isSel = current && item.id === current.id;
+            return '<option value="' + escapeText(item.id) + '"' + (isSel ? ' selected' : '') + '>' + escapeText(item.label) + '</option>';
           })
           .join('');
       }
@@ -1612,6 +1916,33 @@
         if (speak2Tab) speak2Tab.className = 'flex-1 py-1.5 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer ' + (state.mode === 'speak2' ? 'mode-tab-active' : 'mode-tab-idle');
         if (topicsTab) topicsTab.className = 'flex-1 py-1.5 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer ' + (state.mode === 'topics' ? 'mode-tab-active' : 'mode-tab-idle');
         if (lightningTab) lightningTab.className = 'flex-1 py-1.5 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer ' + (state.mode === 'lightning' ? 'mode-tab-active' : 'mode-tab-idle');
+
+        // Perspective Filter pills
+        var pAll = byId('perspAllBtn');
+        var p1st = byId('persp1stBtn');
+        var p3rd = byId('persp3rdBtn');
+        var rawModeList = getRawListForMode(state.mode);
+        var count1st = rawModeList.filter(function (x) { return x.perspective === '1st'; }).length;
+        var count3rd = rawModeList.filter(function (x) { return x.perspective === '3rd'; }).length;
+
+        if (pAll) {
+          pAll.textContent = 'All (' + rawModeList.length + ')';
+          pAll.className = state.perspectiveFilter === 'all'
+            ? 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-slate-900 text-white transition cursor-pointer'
+            : 'px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-slate-200 transition cursor-pointer';
+        }
+        if (p1st) {
+          p1st.textContent = '👤 1st (' + count1st + ')';
+          p1st.className = state.perspectiveFilter === '1st'
+            ? 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-blue-700 text-white transition cursor-pointer'
+            : 'px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-slate-200 transition cursor-pointer';
+        }
+        if (p3rd) {
+          p3rd.textContent = '👥 3rd (' + count3rd + ')';
+          p3rd.className = state.perspectiveFilter === '3rd'
+            ? 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-amber-600 text-white transition cursor-pointer'
+            : 'px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-slate-200 transition cursor-pointer';
+        }
 
         // Solo vs Buddy controls
         var isBuddy = state.playStyle === 'buddy';
@@ -1670,7 +2001,20 @@
           blitzBadge.textContent = '• ⚡' + state.lightningPoints;
         }
 
+        var filteredList = getFilteredPrompts();
         var prompt = getCurrentPrompt();
+        var currentPos = 1;
+        for (var i = 0; i < filteredList.length; i++) {
+          if (filteredList[i].id === prompt.id) {
+            currentPos = i + 1;
+            break;
+          }
+        }
+        var countBadge = byId('bankCountBadge');
+        if (countBadge) {
+          countBadge.textContent = currentPos + ' / ' + filteredList.length + ' prompts';
+        }
+
         var rec = getPromptRecord(pKey, prompt.id);
         var displayAttempt = isRecording
           ? Math.min(MAX_ATTEMPTS, rec.attempts + 1)
@@ -1681,17 +2025,31 @@
           attBestBadge.textContent = 'Attempt ' + displayAttempt + '/' + MAX_ATTEMPTS + ' • Best ' + rec.best + '/' + MAX_PROMPT_SCORE;
         }
 
-        // Prompt card & cue chips
+        // Prompt card, perspective badge, starter frame & cue chips
         populateSelectorOptions();
         var catTag = byId('promptCategoryTag');
+        var perspBadge = byId('perspectiveBadge');
         var goalEl = byId('promptGoalText');
         var qEl = byId('promptText');
+        var starterBox = byId('starterFrameBox');
         var cuesBox = byId('cueChipsContainer');
         var blitzNote = byId('lightningBlitzNote');
 
         if (catTag) catTag.textContent = prompt.tag;
+        if (perspBadge) {
+          if (prompt.perspective === '3rd') {
+            perspBadge.textContent = '👥 3rd Person (He/She/They)';
+            perspBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wide bg-amber-400/25 text-amber-200 border border-amber-300/40 shrink-0';
+          } else {
+            perspBadge.textContent = '👤 1st Person (I/My)';
+            perspBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wide bg-blue-400/25 text-blue-100 border border-blue-300/40 shrink-0';
+          }
+        }
         if (goalEl) goalEl.textContent = prompt.goal;
         if (qEl) qEl.textContent = prompt.prompt;
+        if (starterBox) {
+          starterBox.textContent = 'Starter: "' + (prompt.starter || '') + '"';
+        }
         if (blitzNote) blitzNote.classList.toggle('hidden', state.mode !== 'lightning');
         if (cuesBox) {
           cuesBox.innerHTML = (prompt.cues || [])
@@ -1750,31 +2108,24 @@
 
       function advancePrompt(randomPick) {
         resetPromptTurnView();
-        if (state.mode === 'topics') {
-          if (randomPick && TEEN_TOPICS.length > 1) {
-            var nextT = Math.floor(Math.random() * TEEN_TOPICS.length);
-            if (nextT === state.topicsIndex) nextT = (nextT + 1) % TEEN_TOPICS.length;
-            state.topicsIndex = nextT;
-          } else {
-            state.topicsIndex = (state.topicsIndex + 1) % TEEN_TOPICS.length;
-          }
-        } else if (state.mode === 'lightning') {
-          if (randomPick && LIGHTNING_PROMPTS.length > 1) {
-            var nextL = Math.floor(Math.random() * LIGHTNING_PROMPTS.length);
-            if (nextL === state.lightningIndex) nextL = (nextL + 1) % LIGHTNING_PROMPTS.length;
-            state.lightningIndex = nextL;
-          } else {
-            state.lightningIndex = (state.lightningIndex + 1) % LIGHTNING_PROMPTS.length;
-          }
-        } else {
-          if (randomPick && SPEAK_2_LESSONS.length > 1) {
-            var nextS = Math.floor(Math.random() * SPEAK_2_LESSONS.length);
-            if (nextS === state.speak2Index) nextS = (nextS + 1) % SPEAK_2_LESSONS.length;
-            state.speak2Index = nextS;
-          } else {
-            state.speak2Index = (state.speak2Index + 1) % SPEAK_2_LESSONS.length;
+        var list = getFilteredPrompts();
+        if (!list.length) return;
+        var current = getCurrentPrompt();
+        var idx = 0;
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].id === current.id) {
+            idx = i;
+            break;
           }
         }
+        var nextIdx = 0;
+        if (randomPick && list.length > 1) {
+          nextIdx = Math.floor(Math.random() * list.length);
+          if (nextIdx === idx) nextIdx = (nextIdx + 1) % list.length;
+        } else {
+          nextIdx = (idx + 1) % list.length;
+        }
+        setSelectedIdForCurrentMode(list[nextIdx].id);
         persistState();
         refreshUI();
       }
@@ -1816,6 +2167,37 @@
             resetPromptTurnView();
             refreshUI();
             showToast('⚡ Lightning Round (12s blitz timer)');
+          });
+        }
+
+        // Perspective Filter buttons
+        var pAll = byId('perspAllBtn');
+        var p1st = byId('persp1stBtn');
+        var p3rd = byId('persp3rdBtn');
+        if (pAll) {
+          pAll.addEventListener('click', function () {
+            state.perspectiveFilter = 'all';
+            persistState();
+            resetPromptTurnView();
+            refreshUI();
+          });
+        }
+        if (p1st) {
+          p1st.addEventListener('click', function () {
+            state.perspectiveFilter = '1st';
+            persistState();
+            resetPromptTurnView();
+            refreshUI();
+            showToast('👤 Filtered: 1st Person (I / My)');
+          });
+        }
+        if (p3rd) {
+          p3rd.addEventListener('click', function () {
+            state.perspectiveFilter = '3rd';
+            persistState();
+            resetPromptTurnView();
+            refreshUI();
+            showToast('👥 Filtered: 3rd Person (He / She / They)');
           });
         }
 
@@ -1869,13 +2251,13 @@
         var sel = byId('lessonSelect');
         if (sel) {
           sel.addEventListener('change', function () {
-            var idx = Math.max(0, Number(sel.value) || 0);
-            if (state.mode === 'topics') state.topicsIndex = idx % TEEN_TOPICS.length;
-            else if (state.mode === 'lightning') state.lightningIndex = idx % LIGHTNING_PROMPTS.length;
-            else state.speak2Index = idx % SPEAK_2_LESSONS.length;
-            persistState();
-            resetPromptTurnView();
-            refreshUI();
+            var chosenId = String(sel.value || '');
+            if (chosenId) {
+              setSelectedIdForCurrentMode(chosenId);
+              persistState();
+              resetPromptTurnView();
+              refreshUI();
+            }
           });
         }
 
